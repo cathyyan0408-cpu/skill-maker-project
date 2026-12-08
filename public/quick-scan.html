@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Quick scan · Skill Maker</title>
+<meta name="description" content="Find the AI skills you already need in three steps." />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e5b3a'/%3E%3Cg transform='translate(4 4)' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z'/%3E%3Cpath d='M20 2v4'/%3E%3Cpath d='M22 4h-4'/%3E%3Ccircle cx='4' cy='20' r='2'/%3E%3C/g%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-fx" aria-hidden="true">
+    <div class="aurora-layer" style="--speed:.08"><div class="aurora-blob" style="left:-12vw;top:-14vh;width:60vmax;height:60vmax;background:rgb(108 99 255 / .22);animation:aurora-drift-a 26s ease-in-out infinite"></div></div>
+    <div class="aurora-layer" style="--speed:.14"><div class="aurora-blob" style="right:-14vw;top:-6vh;width:52vmax;height:52vmax;background:rgb(34 181 184 / .18);animation:aurora-drift-b 31s ease-in-out infinite"></div></div>
+    <div class="aurora-layer" style="--speed:.22"><div class="aurora-blob" style="right:-6vw;top:45vh;width:44vmax;height:44vmax;background:rgb(244 160 127 / .22);animation:aurora-drift-c 23s ease-in-out infinite"></div></div>
+    <div class="aurora-layer" style="--speed:.3"><div class="aurora-blob" style="left:-10vw;top:70vh;width:48vmax;height:48vmax;background:rgb(240 138 163 / .16);animation:aurora-drift-d 35s ease-in-out infinite"></div></div>
+    <div class="dots"></div>
+  </div>
+
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="/" aria-label="Skill Maker home" style="text-decoration:none">
+        <span class="brand-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>
+        </span>
+        <span class="brand-name">Skill Maker</span>
+      </a>
+      <a class="btn-quiet" href="/">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        Back
+      </a>
+    </nav>
+  </header>
+
+  <main class="wrap narrow">
+    <!-- ================= STEPS ================= -->
+    <section id="steps">
+      <div class="page-head reveal">
+        <p class="eyebrow">Quick scan · Free · about 1 minute</p>
+        <h1 class="page-title">Find the skills hiding in your chat history</h1>
+        <p class="page-sub">Your own AI already knows what you keep asking it for. Three steps and you'll have skills you can install in Claude.</p>
+      </div>
+
+      <!-- Step 1 -->
+      <article class="card qs-step reveal">
+        <div class="qs-step-head">
+          <span class="step-badge">1</span>
+          <div>
+            <h2>Copy this prompt</h2>
+            <p class="muted">It asks your AI to look back at your past chats and list what you keep asking for.</p>
+          </div>
+        </div>
+        <div class="prompt-box">
+          <pre id="prompt-text">I'm looking for AI "skills" (saved instructions) that would save me time. Please look back over my past conversations with you — use your memory and search my earlier chats if you can — and find the kinds of requests I make again and again.
+
+List 3 to 8 habits, most frequent first. Only include things you can actually see in my history, not guesses. Skip one-off questions. For each habit, use exactly this format:
+
+## [Short name of the habit]
+- **How often:** roughly how often I ask (e.g. "about once a week", "5+ times in the past month")
+- **Recent examples:** 2-3 short example requests, written the way I'd ask them
+- **Details I keep repeating:** the specific context I re-explain each time (sizes, budgets, courses, tone, format, tools, people)
+- **Last time:** roughly when this last came up
+
+Don't include passwords, account numbers, addresses, or other sensitive personal details.
+
+If you can't see my past conversations or memory, just say "I can't see your past chats" and nothing else.</pre>
+          <button id="copy-btn" class="btn-primary copy-btn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <span>Copy prompt</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Step 2 -->
+      <article class="card qs-step reveal">
+        <div class="qs-step-head">
+          <span class="step-badge">2</span>
+          <div>
+            <h2>Paste it into your AI</h2>
+            <p class="muted">Open a new chat in the AI you use most, paste the prompt, and send it.</p>
+          </div>
+        </div>
+        <div class="llm-buttons">
+          <a class="llm-btn" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">
+            <span class="llm-dot" style="background:#d97757"></span> Open Claude
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </a>
+          <a class="llm-btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">
+            <span class="llm-dot" style="background:#10a37f"></span> Open ChatGPT
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </a>
+        </div>
+
+        <div class="memory-note">
+          <div class="memory-note-head">
+            <span class="icon-tile t-peach" style="width:2.25rem;height:2.25rem;border-radius:.75rem">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/></svg>
+            </span>
+            <div>
+              <strong>Turn on memory first</strong>
+              <p class="muted small">Without it, your AI can't see your past chats and the scan won't find anything.</p>
+            </div>
+          </div>
+          <div class="tabs" role="tablist">
+            <button class="tab" role="tab" aria-selected="true" aria-controls="mem-claude" id="tab-claude">Claude</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="mem-chatgpt" id="tab-chatgpt">ChatGPT</button>
+          </div>
+          <div class="tab-panel" id="mem-claude" role="tabpanel" aria-labelledby="tab-claude">
+            <ol>
+              <li>On <a href="https://claude.ai/settings/capabilities" target="_blank" rel="noopener noreferrer">claude.ai</a>, click your initials in the bottom-left corner, then <b>Settings</b>.</li>
+              <li>Open the <b>Capabilities</b> section.</li>
+              <li>Under <b>Memory</b>, turn on <b>Search and reference chats</b>.</li>
+              <li>Also turn on <b>Generate memory from chat history</b>, if you see it.</li>
+            </ol>
+          </div>
+          <div class="tab-panel" id="mem-chatgpt" role="tabpanel" aria-labelledby="tab-chatgpt" hidden>
+            <ol>
+              <li>On <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">chatgpt.com</a>, click your profile picture, then <b>Settings</b>.</li>
+              <li>Open <b>Personalization</b>.</li>
+              <li>Under <b>Memory</b>, turn on <b>Reference saved memories</b>.</li>
+              <li>Turn on <b>Reference chat history</b> too.</li>
+            </ol>
+          </div>
+          <p class="muted small">Menu names change from time to time, and some plans don't include memory. If your AI replies "I can't see your past chats", memory isn't on yet.</p>
+        </div>
+      </article>
+
+      <!-- Step 3 -->
+      <article class="card qs-step reveal">
+        <div class="qs-step-head">
+          <span class="step-badge">3</span>
+          <div>
+            <h2>Paste your AI's answer here</h2>
+            <p class="muted">Copy the whole reply and paste it below.</p>
+          </div>
+        </div>
+        <label for="answer" class="sr-only">Your AI's answer</label>
+        <textarea id="answer" rows="10" placeholder="## Weekly meal plan&#10;- How often: about once a week&#10;- Recent examples: ...&#10;- Details I keep repeating: ...&#10;- Last time: ..."></textarea>
+        <details class="redact-preview">
+          <summary>See exactly what gets sent</summary>
+          <p class="muted small">Emails, links and long numbers are removed in your browser before anything is sent.</p>
+          <pre id="redacted"></pre>
+        </details>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <button id="find-btn" class="btn-primary find-btn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/></svg>
+          <span>Find my skills</span>
+        </button>
+        <p class="muted small privacy-line">Nothing is saved. Your text is deleted from this page as soon as your skills are ready.</p>
+      </article>
+    </section>
+
+    <!-- ================= LOADING ================= -->
+    <section id="loading" class="center loading" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <h2 class="section-title" style="font-size:1.5rem">Reading your habits…</h2>
+      <p class="muted">Writing a skill for each one. This usually takes under a minute.</p>
+    </section>
+
+    <!-- ================= RESULTS ================= -->
+    <section id="results" hidden>
+      <div class="page-head">
+        <p class="eyebrow">Your results</p>
+        <h1 class="page-title" id="results-title">Your skills are ready</h1>
+        <p class="page-sub" id="results-sub"></p>
+      </div>
+      <div class="deleted-note">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>Your pasted text has been deleted. Nothing was stored. These results disappear when you leave or start over, so download what you want to keep.</span>
+      </div>
+      <div class="install-help card">
+        <strong>How to install a skill in Claude</strong>
+        <ol class="small">
+          <li>Click <b>Download skill (.zip)</b> on a card below.</li>
+          <li>In Claude, go to <b>Settings → Capabilities → Skills</b> and choose <b>Upload skill</b>.</li>
+          <li>Pick the zip file. That's it. Claude uses it whenever you ask for that task.</li>
+        </ol>
+      </div>
+      <div id="habit-cards" class="habit-cards"></div>
+      <div class="center" style="margin-top:2.5rem">
+        <button id="restart-btn" class="btn-quiet" type="button">Start over and clear everything</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>Skill Maker: skills built from what you already ask AI for. Nothing you upload is stored.</span>
+      <span>Questions: <a href="mailto:xy2333@gsb.columbia.edu">xy2333@gsb.columbia.edu</a></span>
+    </div>
+  </footer>
+
+  <template id="habit-card-tpl">
+    <article class="card habit-card">
+      <div class="habit-top">
+        <span class="habit-rank"></span>
+        <span class="pill habit-freq"></span>
+      </div>
+      <h2 class="habit-title"></h2>
+      <p class="habit-summary"></p>
+      <div class="habit-cols">
+        <div>
+          <h3>You ask things like</h3>
+          <ul class="habit-examples"></ul>
+        </div>
+        <div>
+          <h3>It remembers for you</h3>
+          <ul class="habit-details"></ul>
+        </div>
+      </div>
+      <div class="habit-actions">
+        <button class="btn-primary dl-btn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+          Download skill (.zip)
+        </button>
+        <details class="skill-preview">
+          <summary>Preview SKILL.md</summary>
+          <pre></pre>
+        </details>
+      </div>
+      <div class="community">
+        <h3>Similar community skills on SkillsMP</h3>
+        <ul class="community-list"></ul>
+      </div>
+    </article>
+  </template>
+
+  <script src="/common.js"></script>
+  <script type="module" src="/quick-scan.js"></script>
+</body>
+</html>
