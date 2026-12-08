@@ -1,4 +1,4 @@
-// Local development server: serves public/ and POST /api/skills.
+// Local development server (npm start): serves public/ and POST /api/skills.
 // On Vercel this file isn't used: public/ is served as static files and
 // api/skills.js handles the API. Both share lib/skills.js.
 
